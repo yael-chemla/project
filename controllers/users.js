@@ -31,14 +31,26 @@ export const getUserByEmail = async (req, res) => {
   }
 };
 
+// export const createUser = async (req, res) => {
+//   try {
+//     const { name, email } = req.body;
+//     if (!name || !email) {
+//       return res.status(400).json({ error: 'Name and email are required' });
+//     }
+//     const id = await UserModel.createUser(name, email);
+//     res.status(201).json({ id });
+//   } catch (error) {
+//     res.status(500).json({ error: 'Failed to create user' });
+//   }
+// };
 export const createUser = async (req, res) => {
   try {
-    const { name, email } = req.body;
-    if (!name || !email) {
-      return res.status(400).json({ error: 'Name and email are required' });
+    const { name, email, password } = req.body; // לקבל גם סיסמה
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'All fields are required' });
     }
-    const id = await UserModel.createUser(name, email);
-    res.status(201).json({ id });
+    const id = await UserModel.createUser(name, email, password);
+    res.status(201).json({ id, name, email }); // להחזיר אובייקט משתמש מלא
   } catch (error) {
     res.status(500).json({ error: 'Failed to create user' });
   }
